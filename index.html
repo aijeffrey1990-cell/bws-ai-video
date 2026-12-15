@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BWS AI 视频制作成果汇报</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reset.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.css">
+<style>
+:root{--deep:#073765;--white:#fff;--light:#DCE8F3;--mid:#0d4a85;--line:rgba(220,232,243,.28)}
+html,body,.reveal-viewport,.reveal,.reveal .slides{background:#073765!important}
+.reveal{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",Arial,sans-serif;color:var(--white)}
+.reveal .slides section{text-align:left;height:100%}
+.reveal .progress{height:8px;color:var(--light)}
+.reveal .slide-number{color:#fff;background:none;font-size:22px;right:28px;bottom:20px}
+.corner-logo{position:absolute;top:34px;right:56px;width:150px}
+.cover,.ending{display:flex!important;flex-direction:column;align-items:center;justify-content:center;text-align:center!important}
+.cover img.logo,.ending img.logo{width:760px}
+.cover h1{font-size:92px;margin:50px 0 6px;font-weight:700;letter-spacing:4px;color:#fff;text-transform:none}
+.cover .en{font-size:44px;color:var(--light);letter-spacing:2px}
+.cover .meta{margin-top:54px;font-size:30px;color:var(--light);padding-top:26px;border-top:2px solid var(--line);width:640px}
+.ending h1{font-size:96px;margin:50px 0 6px;color:#fff;text-transform:none;letter-spacing:6px}
+.ending .en{font-size:44px;color:var(--light);letter-spacing:3px}
+.page{padding:44px 64px 0}
+.page h2{font-size:46px;margin:0;color:#fff;text-transform:none;font-weight:700}
+.vbar{display:flex;gap:16px;align-items:center}
+.vbtn{font-family:inherit;font-weight:600;font-size:26px;line-height:1;padding:17px 36px;border:2px solid var(--light);background:transparent;color:var(--light);border-radius:6px;cursor:pointer;transition:background .2s,color .2s}
+.vbtn:hover{background:rgba(220,232,243,.15)}
+.vbtn.active{background:var(--light);color:var(--deep);border-color:var(--light)}
+.vbtn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px;margin-right:190px}
+.stage{position:relative;height:810px;background:#021a33;border-radius:6px;display:flex;align-items:center;justify-content:center;overflow:hidden;transition:opacity .25s}
+.stage.fadein video{animation:vfade .3s}@keyframes vfade{from{opacity:0}to{opacity:1}}
+.stage video{max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain;background:#000}
+.stage .err{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;font-size:34px;color:var(--light);text-align:center;background:#021a33}
+.stage .err small{font-size:26px;opacity:.8}
+.cur{font-size:30px;color:#fff;letter-spacing:3px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:6px}
+.card{background:#05294d;border:2px solid rgba(220,232,243,.55);border-radius:8px;padding:30px 36px;opacity:0;transform:translateY(14px)}
+.card.in{animation:in .5s ease forwards}
+@keyframes in{to{opacity:1;transform:none}}
+.card .lb{font-size:34px;font-weight:600;color:#fff}
+.card .val{font-weight:700;color:#fff;line-height:1.1;margin-top:14px;min-height:1.1em}
+.card.big{padding:40px 36px 44px}
+.card.big .val{font-size:132px}
+.card.big .val small{font-size:40px;font-weight:600;color:#fff;margin-left:14px}
+.card.big{border-color:var(--light)}
+.card.sm .val{font-size:56px;min-height:66px}
+.grid.row2{margin-top:28px;grid-template-columns:repeat(2,1fr)}
+@media (prefers-reduced-motion:reduce){.card{opacity:1;transform:none}.card.in{animation:none}}
+
+.reveal .controls{display:none!important}
+.nav{position:fixed;left:28px;bottom:26px;z-index:30;display:flex;gap:12px}
+.nav button{width:58px;height:58px;border-radius:50%;border:2px solid #DCE8F3;background:rgba(5,41,77,.9);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s,color .2s,opacity .2s}
+.nav button:hover:not(:disabled){background:#DCE8F3;color:#073765}
+.nav button:disabled{opacity:.3;cursor:default}
+.nav button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- Page 1 Cover -->
+<section class="cover">
+  <img class="logo" src="logo.png" alt="BWS Best Water Solutions">
+  <h1>AI 视频制作成果汇报</h1>
+  <div class="en">AI Video Production Report</div>
+  <div class="meta">Marketing Department<br>December 2026</div>
+</section>
+
+<!-- Page 2 Video Showcase -->
+<section id="showcase" data-prevent-swipe>
+  <img class="corner-logo" src="logo.png" alt="BWS">
+  <div class="page">
+    <div class="head">
+      <div style="display:flex;align-items:baseline;gap:34px"><h2>Video Showcase</h2><span class="cur" id="curLabel"></span></div>
+      <div class="vbar" data-vbar></div>
+    </div>
+    <div class="stage" id="stage">
+      <video id="player" controls controlsList="nofullscreen nodownload noremoteplayback" disablePictureInPicture playsinline preload="auto" tabindex="-1"></video>
+      <div class="err" id="err"><div>找不到影片文件</div><small id="errPath"></small></div>
+    </div>
+  </div>
+</section>
+
+<!-- Page 3 Production Data -->
+<section id="data">
+  <img class="corner-logo" src="logo.png" alt="BWS">
+  <div class="page">
+    <div class="head">
+      <div style="display:flex;align-items:baseline;gap:34px"><h2>Production Data</h2><span class="cur" id="curLabel2"></span></div>
+      <div class="vbar" data-vbar></div>
+    </div>
+    <div class="grid" id="gridBig"></div>
+    <div class="grid row2" id="gridSmall"></div>
+  </div>
+</section>
+
+<!-- Page 4 Ending -->
+<section class="ending">
+  <img class="logo" src="logo.png" alt="BWS Best Water Solutions">
+  <h1>汇报结束</h1>
+  <div class="en">Thank You</div>
+</section>
+
+</div></div>
+
+<div class="nav">
+  <button type="button" id="navPrev" aria-label="上一页"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button type="button" id="navNext" aria-label="下一页"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.js"></script>
+<script>
+/* ============================================================
+   VIDEO REGISTRY — the ONLY place that holds video paths + data.
+   To add Video 4: uncomment / add key 4 below and put
+   videos/video4.mp4 next to the others. Buttons on Page 2 and
+   Page 3 are generated from this object automatically.
+   ============================================================ */
+const videos = {
+  1: { title:"Video 1", file:"videos/video1.mp4", credits:567, scenes:3, attempts:7,  model:"Seedance 2.5", duration:"0:39" },
+  2: { title:"Video 2", file:"videos/video2.mp4", credits:567, scenes:6, attempts:11, model:"Seedance 2.5", duration:"0:46" },
+  3: { title:"Video 3", file:"videos/video3.mp4", credits:658, scenes:3, attempts:8,  model:"Seedance 2.5", duration:"0:37" },
+  4: { title:"Video 4", file:"videos/video4.mp4", credits:146, scenes:3, attempts:8,  model:"Wan 3.0 & Seedance 2.0", duration:"0:31" }
+};
+
+const videoIds = () => Object.keys(videos).map(Number).sort((a,b)=>a-b);
+let activeVideo = videoIds()[0];            // single shared state for BOTH pages
+
+const player = document.getElementById('player');
+const stage  = document.getElementById('stage');
+const errBox = document.getElementById('err');
+let loadedId = null, animToken = 0;
+
+/* ---- build buttons from registry ---- */
+document.querySelectorAll('[data-vbar]').forEach(bar=>{
+  videoIds().forEach(id=>{
+    const b=document.createElement('button');
+    b.className='vbtn'; b.type='button'; b.dataset.id=id; b.textContent=videos[id].title;
+    b.addEventListener('click',e=>{e.stopPropagation();setActive(id);b.blur();});
+    bar.appendChild(b);
+  });
+});
+
+/* ---- the one update function ---- */
+function setActive(id){
+  if(!videos[id]) return;
+  activeVideo = id;
+  document.querySelectorAll('.vbtn').forEach(b=>b.classList.toggle('active',Number(b.dataset.id)===activeVideo));
+  const label = videos[id].title.toUpperCase();
+  document.getElementById('curLabel').textContent = label;
+  document.getElementById('curLabel2').textContent = label;
+  loadVideo();
+  renderData();
+}
+
+function loadVideo(){
+  if(loadedId===activeVideo) return;
+  player.pause();                               // stop previous video
+  errBox.style.display='none';
+  player.src=videos[activeVideo].file; player.load();   // starts at 0, no autoplay
+  loadedId=activeVideo;
+  stage.classList.remove('fadein'); void stage.offsetWidth; stage.classList.add('fadein');
+}
+player.addEventListener('error',()=>{
+  document.getElementById('errPath').textContent=videos[activeVideo].file;
+  errBox.style.display='flex';
+});
+
+/* ---- data page ---- */
+function card(cls,label,val,unit,numeric){
+  const el=document.createElement('div'); el.className='card '+cls;
+  el.innerHTML='<div class="lb"></div><div class="val"></div>';
+  el.querySelector('.lb').textContent=label;
+  const valEl=el.querySelector('.val');
+  if(numeric){valEl.dataset.target=val;valEl.textContent='0';if(unit){const s=document.createElement('small');s.textContent=unit;valEl.appendChild(s);}}
+  else valEl.textContent=val||'';
+  return el;
+}
+function renderData(){
+  const v=videos[activeVideo], token=++animToken;
+  const big=document.getElementById('gridBig'), small=document.getElementById('gridSmall');
+  big.innerHTML=''; small.innerHTML='';
+  const cards=[
+    card('big','Total Credit Used',v.credits,'Credits',true),
+    card('big','Total Scenes',v.scenes,'Scenes',true),
+    card('big','Generation Attempts',v.attempts,'Times',true),
+    card('sm','AI Model',v.model),
+    card('sm','Video Duration',v.duration)
+  ];
+  cards.forEach((c,i)=>{(i<3?big:small).appendChild(c);setTimeout(()=>{if(token===animToken)c.classList.add('in');},120+i*140);});
+  cards.slice(0,3).forEach((c,i)=>{
+    const val=c.querySelector('.val'), unit=val.querySelector('small'), target=+val.dataset.target, t0=performance.now()+120+i*140, dur=1000;
+    (function tick(now){
+      if(token!==animToken) return;
+      const p=Math.min(Math.max((now-t0)/dur,0),1), e=1-Math.pow(1-p,3);
+      val.firstChild.nodeValue=Math.round(target*e).toLocaleString();
+      if(p<1) requestAnimationFrame(tick);
+    })(performance.now());
+    val.firstChild.nodeType===3||val.insertBefore(document.createTextNode('0'),val.firstChild);
+  });
+}
+
+/* ---- Reveal ---- */
+Reveal.initialize({
+  width:1920,height:1080,margin:0,minScale:.2,maxScale:2,
+  controls:false,progress:true,slideNumber:'c/t',hash:false,
+  keyboard:true,touch:true,center:false,transition:'none',backgroundTransition:'none',
+  embedded:false
+});
+const navPrev=document.getElementById('navPrev'), navNext=document.getElementById('navNext');
+function syncNav(){navPrev.disabled=Reveal.isFirstSlide();navNext.disabled=Reveal.isLastSlide();}
+navPrev.addEventListener('click',()=>{Reveal.prev();navPrev.blur();});
+navNext.addEventListener('click',()=>{Reveal.next();navNext.blur();});
+Reveal.on('ready',()=>{setActive(activeVideo);syncNav();});
+/* after fullscreen exit / video end: release focus + re-fit layout so buttons and arrows keep working */
+function recover(){
+  if(document.activeElement && document.activeElement!==document.body) document.activeElement.blur();
+  setTimeout(()=>{Reveal.layout();syncNav();},150);
+}
+document.addEventListener('fullscreenchange',recover);
+document.addEventListener('webkitfullscreenchange',recover);
+player.addEventListener('ended',recover);
+Reveal.on('slidechanged',e=>{
+  syncNav();
+  if(e.currentSlide.id!=='showcase') player.pause();     // leaving Page 2 pauses video
+  if(e.currentSlide.id==='data') renderData();            // replay count-up with current activeVideo
+});
+</script>
+</body>
+</html>
